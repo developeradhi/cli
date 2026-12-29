@@ -490,6 +490,9 @@ func createRun(opts *CreateOptions) error {
 		}
 	}
 	if opts.NotesFromTag {
+		if opts.Name == "" {
+			params["name"] = opts.TagName
+		}
 		if opts.Body == "" {
 			params["body"] = tagDescription
 		} else {
